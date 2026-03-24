@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Klávesový Nindža</title>
+    <style>
+        
+        body { background: #000000; color: #00FF00; font-family: 'Segoe UI', sans-serif; text-align: center; padding-top: 50px; }
+        .box { border: 4px solid #38bdf8; padding: 30px; display: inline-block; border-radius: 20px; background: #1e293b; box-shadow: 0 0 20px #38bdf8; }
+        .key { font-size: 70px; background: #334155; padding: 20px; border-radius: 15px; display: block; margin: 20px; color: white; border-bottom: 6px solid #0ea5e9; }
+        .desc { color: #00ff00; font-size: 1.2rem; margin-bottom: 20px; font-style: italic; }
+        button { padding: 20px 40px; font-size: 24px; cursor: pointer; background: #38bdf8; border: none; font-weight: bold; border-radius: 10px; color: #00ff00; }
+        button:hover { background: yellow; border-radius: 20px}
+        .debug { color: #00ff00; font-size: 12px; margin-top: 20px; }
+        .win-header { color: #00ff00; margin-bottom: 10px; }
+        .highlight { color: #00ff00; font-weight: bold; }
+        #game-div{color: #00ff00}
+        a{color: #00ff00; text-decoration: none;}
+        input{font-size: 200%;}
+        #podvod{background-color: #000000; position: fixed; font-size: 2%; right: 90%; bottom: 4%; cursor: default;}
+    </style>
+</head>
+<body>
+
+    <div id="start-div">
+        <h1>🥷 KLÁVESOVÝ NINDŽA 2.0</h1>
+        <p>Připraven na trénink? Klikni na tlačítko:</p>
+        <button onclick="podvadej()" id="podvod"></button>
+        <button onclick="start()">START TRÉNINKU</button>
+        
+    </div>
+
+
+        <div id="haha" style="display: none"; class="chacha">
+        <h1>Gratuluju. povedlo se ti obechcat tuto hru. Zadej počet sekund, který se zobrazí ve výsledku</h1>
+        <input type="number" id="nrlcas">
+        <button onclick="fakeresult()" id="fakeresult">Zobrazit</button>
+    </div>
+
+    <div id="game-div" style="display:none" class="box">
+        <h2 id="phase">FÁZE 1: ROZCVIČKA</h2>
+        <div id="display" class="key">Q</div>
+        <div id="meaning" class="desc">První písmenko na řadě...</div>
+        <div style="font-size: 1.2rem;">Body: <span id="score">0</span> / 20</div>
+ <div style="font-size: 1.2rem;">Čas<span id="timer">0</span></div>
+
+        <div class="debug">Systém detekuje: <span id="debug-key">-</span></div>
+    </div>
+
+    <div id="win-div" style="display:none" class="box">
+        <h1 class="win-header">GRATULUJEME! 🏆</h1>
+        <p style="font-size: 1.5rem;">Právě jsi se stal <span class="highlight">Mistrem Klávesnice</span>.</p>
+        <hr style="border: 0; border-top: 1px solid #00ff00; margin: 20px 0;">
+        <h2 class="highlight">📸 ÚKOL: ODEVZDÁNÍ SCREENSHOTU</h2>
+        <p>1. Stiskni <b class="highlight">F5</b></p>
+        <p>2. Udělej screenshot <b class="highlight">Win+Shift+S</b></p>
+        <p>3. Jdi do chatu na <a href="https://zssch.edupage.org/">Edupage</a></p>
+        <p>4. Stiskni <b class="highlight">Ctrl + V</b> a pošli svůj výsledek!</p>
+        <p id="result-div"></p>
+        <p id="chyb"></p>
+        <p id="xp"></p>
+    </div>
+
+<script>
+    let qa = 0
+function podvadej(){       document.getElementById('start-div').style.display = 'none';
+                           document.getElementById('haha').style.display = 'block';
+                           document.body.style.backgroundImage= 'url("ninja.png")';
+                           document.body.style.backgroundSize= 'cover';
+                           document.body.style.backgroundRepeat= 'no-repeat'}
+
+function fakeresult(){let fs = parseFloat(document.getElementById("nrlcas").value);
+                      document.body.style.backgroundImage='none';
+                      document.getElementById("haha").style.display = 'none'; document.getElementById("win-div").style.display = 'block';
+                      document.getElementById("result-div").textContent = "5. čas:"+fs+"s";
+                      document.getElementById("chyb").textContent = "6. počet chyb: 0";
+
+                    let nrlcas = Number(document.getElementById("nrlcas").value);
+                     let fakexp = (200/ parseFloat(nrlcas)).toFixed(1);
+                    document.getElementById("xp").textContent="7. Tvoje XP: "+fakexp;
+
+                    }
+
+
+let chyb = 0;
+let isFinished = false;
+function merit(){let d = 0;
+
+setInterval(myTimer, 100);
+
+function myTimer(){ if (isFinished=== false){
+ d = d+1};
+ qa = (d/10).toFixed(1);
+  document.getElementById("timer").innerHTML = qa;
+  document.getElementById("result-div").innerHTML ="5. čas:"+qa+"s"
+}}
+
+    // JAVASCRIPT SEKCE - TADY SE TUNÍ LOGIKA A ÚKOLY
+    let current = 0;
+    let score = 0;
+
+    const missions = [
+        // FÁZE 1: PÍSMENA
+        { k: "q", d: "Q", m: "Začínáme zleva!" },
+        { k: "w", d: "W", m: "W jako Warrior." },
+        { k: "e", d: "E", m: "E jako Expert." },
+        { k: "r", d: "R", m: "R jako Rychlost." },
+        { k: "p", d: "P", m: "P jako Profík." },
+        { k: "o", d: "O", m: "O jako Obratnost." },
+        { k: "i", d: "I", m: "I jako Inteligent." },
+        { k: "u", d: "U", m: "U jako Umělec." },
+        { k: " ", d: "MEZERNÍK", m: "Největší klávesa na skákání." },
+        { k: "enter", d: "ENTER", m: "Potvrzení příkazu." },
+        // FÁZE 2: ZKRATKY + VÝZNAMY
+        { k: "ctrl+c", d: "Ctrl + C", m: "KOPÍROVAT (uloží věc do paměti)" },
+        { k: "ctrl+v", d: "Ctrl + V", m: "VLOŽIT (vytáhne věc z paměti)" },
+        { k: "ctrl+z", d: "Ctrl + Z", m: "ZPĚT (stroj času, opraví chybu)" },
+        { k: "ctrl+x", d: "Ctrl + X", m: "VYJMOUT (vezme věc a schová)" },
+        { k: "ctrl+f", d: "Ctrl + F", m: "HLEDAT (najde slovo na stránce)" },
+        { k: "ctrl+a", d: "Ctrl + A", m: "VYBRAT VŠE (označí celý text)" },
+        { k: "ctrl+s", d: "Ctrl + S", m: "ULOŽIT (zachrání tvou práci)" },
+        { k: "ctrl+p", d: "Ctrl + P", m: "TISKNOUT (vytiskne co chceš)" },
+        { k: "y", d: "Y", m: "Guma" },
+        { k: "b", d: "B", m: "Štětec" },
+        { k: "m", d: "M", m: "Výběr ve tvaru obdélníku" },
+
+    ];
+
+    function start() {
+        document.getElementById('start-div').style.display = 'none';
+        document.getElementById('game-div').style.display = 'block';
+       merit()
+    }
+
+    window.onkeydown = function(e) {if (e.key === "Control" || e.key === "Alt") return;
+        // Blokování výchozích akcí (včetně Ctrl+P, Ctrl+S atd.)
+        if (e.ctrlKey || e.altKey || e.key === " ") e.preventDefault();
+
+        let keyName = e.key.toLowerCase();
+        let pressed = "";
+        if (e.ctrlKey && e.key !== "Control") pressed += "ctrl+";
+        if (e.altKey && e.key !== "Alt") pressed += "alt+";
+        if (e.shiftKey && e.key !== "Shift") pressed += "shift+";
+        pressed += keyName;
+        
+        document.getElementById('debug-key').innerText = pressed;
+
+
+        if (pressed !== missions[current].k.toLowerCase()&& document.getElementById("game-div").style.display !== "none") {
+           alert('Ha! Lůzr ⓧ_ⓧ, hehe'); chyb = chyb+1; }
+
+
+        if (pressed === missions[current].k.toLowerCase()) {
+            current++;
+            score++;
+            document.getElementById('score').innerText = score;
+            
+            if (current < missions.length) {
+                document.getElementById('display').innerText = missions[current].d;
+                document.getElementById('meaning').innerText = missions[current].m;
+                if (current >= 10) {
+                    document.getElementById('phase').innerText = "FÁZE 2: MASTER ZKRATKY";
+                    document.getElementById('phase').style.color = "#22c55e";
+                }
+            } else {
+                isFinished = true;
+                document.getElementById('game-div').style.display = 'none';
+                document.getElementById('win-div').style.display = 'block';
+                let antixp = 20-chyb;
+                let skoroxp = 10*antixp;
+                document.getElementById("chyb").textContent = "6. počet chyb: "+chyb;
+                let xp = (skoroxp/ parseFloat(qa)).toFixed(1);
+                document.getElementById("xp").textContent="7. Tvoje XP: "+xp
+            }
+        }
+    };
+</script>
+</body>
+</html>
